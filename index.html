@@ -1,0 +1,92 @@
+<!--
+    nathan clvl
+    05/10/25
+    Page HTML finale
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil</title>
+    <link rel="stylesheet" href="Style/style.css">
+</head>
+<body>
+    <header>
+        <div class="banner">
+        <h1>
+            Follow Nightmare
+        </h1>
+        </div>
+    </header>
+    <main>
+        <section>
+            <article>
+                <div>
+                <a href="Description.html" class="link">Description</a>
+                <a href="Personnages.html" class="link">Personnages</a>
+                <a href="https://store.steampowered.com/app/3799550/Follow_Nightmare/" target="_blank" class="link">Lien</a>
+                <a href="https://steamdb.info/app/3799550/" target="_blank" class="link">FN db</a>
+                </div>
+            </article>
+            <article class="donnees">
+                <p>
+                    Whislists: 210
+                </p>
+            </article>
+            <hr>
+            <article class="ImageDemo">
+                <a href="FN_Demo.html" class="linkBannerImage">Follow Nightmare Démo</a>
+            </article>
+            <hr>
+            <article class="ImagePlaytest">
+                <a href="FN_Playtest.html" class="linkBannerImage">Follow Nightmare Playtest</a>
+            </article>
+            <hr>
+            <article class="ImageFN">
+                <a href="Description.html" class="linkBannerImage">Follow Nightmare (mars 2026)</a>
+            </article>
+            <hr>
+        </section>
+    </main>
+    <footer>
+        <div class="CopyRight">
+            &copy; cr0cq
+        </div>
+        <div class="image-logo">
+            <img src="Images/LogoSteam.png" alt="Logo Steam">
+        </div>
+    </footer>
+    <div>
+        <img id="imageDeplacable" src="Images/FollowNightamreDeplace.png" alt="Image déplaçable">
+        <script>
+            const image = document.getElementById('imageDeplacable');
+            let isDragging = false;
+            let offsetX, offsetY;
+
+            // Début du déplacement
+            image.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                offsetX = e.offsetX;
+                offsetY = e.offsetY;
+                image.style.cursor = 'grabbing';
+            });
+
+            // Déplacement de l'image
+            document.addEventListener('mousemove', (e) => {
+                if (isDragging) {
+                    image.style.left = `${e.pageX - offsetX}px`;
+                    image.style.top = `${e.pageY - offsetY}px`;
+                }
+            });
+
+            // Fin du déplacement
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+                image.style.cursor = 'grab';
+            });
+        </script>
+    </div>
+</body>
+</html>
